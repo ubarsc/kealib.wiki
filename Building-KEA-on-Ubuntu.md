@@ -2,7 +2,7 @@
 first of all, we need an installation of GDAL on the system.
 GDAL/OGR is available from the Ubuntu-GIS repository. To install both the C++ library and the command line utilities:
 ```
-sudo apt-get install libgdal-dev libproj-dev gdal-bin
+sudo apt-get install libgdal-dev libproj-dev gdal-bin libhdf5-dev
 ```
 
 
