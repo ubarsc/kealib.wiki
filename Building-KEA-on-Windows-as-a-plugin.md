@@ -6,11 +6,11 @@ On this page we will give some hints on how to build kealib on Windows so the GD
 
 Required:
 
-* sources of GDAL 1.10 from http://trac.osgeo.org/gdal/wiki/DownloadSource
+* sources of GDAL from https://github.com/osgeo/gdal
 
-* HDF5 from http://www.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8.11/src/ - choose the ones with Windows line endings
+* HDF5 from https://support.hdfgroup.org/ftp/HDF5/releases/ - choose the ones with Windows line endings
 
-* kealib sources from https://bitbucket.org/chchrsc/kealib/downloads
+* kealib sources from https://github.com/ubarsc/kealib
 
 You also need cmake and Visual Studio installed on your computer.
 
@@ -64,7 +64,7 @@ cmake -D HDF5_STATIC_LIBS=TRUE ^
 nmake install
 ```
 
-Lastly, compile the GDAL plugin by going into the `gdal` subdirectory of the kealib sources and running these commands:
+Lastly, compile the GDAL plugin by going into the `gdal` subdirectory of the kealib sources and running these commands (note at this point you can recompile GDAL with kealib support to use the internal KEA driver instead - see https://gdal.org/drivers/raster/kea.html):
 ```
 cmake -D KEAHDF5_STATIC_LIBS=TRUE ^
       -D CMAKE_INSTALL_PREFIX=%VCINSTALLDIR% ^
