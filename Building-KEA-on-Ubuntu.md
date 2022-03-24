@@ -1,44 +1,56 @@
-#Building libkea on Ubuntu#
-first of all, we need an installation of GDAL on the system.
-GDAL/OGR is available from the Ubuntu-GIS repository. To install both the C++ library and the command line utilities:
-```
-sudo apt-get install libgdal-dev libproj-dev gdal-bin libhdf5-dev
-```
+# Building libkea on Ubuntu
+
+Build libkea for use with GDAL can be achieved in 2 ways:
+1. Build libkea then (re)build GDAL with KEA support using the internal KEA driver
+2. Build libkea with the bundled GDAL KEA plugin driver
+
+Option (1) is preferred since the GDAL internal KEA driver is better maintained and has more features than the bundled KEA plugin driver. However the plugin driver does support a wide range of GDAL versions (back to version 2) and is the only choice when you can't rebuild GDAL for whatever reason.
+
+## Building libkea
 
 
-libkea needs to be compiled from source. First, let's install the necessary tools to compile software from source:
+libkea needs to be compiled from source so we need to install the necessary tools to compile software from source along with the HDF5 libraries and headers:
 ```
-sudo apt-get install mercurial git build-essential cmake-curses-gui
+sudo apt-get install git build-essential cmake libhdf5-dev
 ```
-We can then get the source directly from the public code repository. Mercurial is used to manage their code:
+We can then get the source directly from the public code repository:
 ```
-cd /usr/local/src
-sudo hg clone https://bitbucket.org/chchrsc/kealib
-cd kealib/trunk
-sudo ccmake .
-```
-At this point, it is necessary to point cmake to the directories for the GDAL and HDF5 libraries on which it depends:
-```
-    BUILD_SHARED_LIBS                ON                                           
-    CMAKE_BUILD_TYPE                 Release                                      
-    CMAKE_INSTALL_PREFIX             /usr/local                                   
-    GDAL_INCLUDE_DIR                 /usr/include/gdal                            
-    GDAL_LIB_PATH                    /usr/lib                                     
-    HDF5_INCLUDE_DIR                 /usr/include/hdf5/serial                     
-    HDF5_LIB_PATH                    /usr/lib/x86_64-linux-gnu/hdf5/serial        
-    HDF5_STATIC_LIBS                 OFF                                          
-    KEAHDF5_STATIC_LIBS              OFF                                          
-    LIBKEA_HEADERS_DIR               ../include                                   
-    LIBKEA_LIB_PATH                  ../src                                       
-    LIBKEA_WITH_GDAL                 ON
+cd /tmp
+git clone https://github.com/ubarsc/kealib.git
+cd kealib
+mkdir build && cd build
+cmake ..
 ```
 
-Press c to configure, then g to generate the Makefile, then launch the compilation:
+Ensure all the required dependencies are found then run:
 ```
-sudo make
+make
 sudo make install
 ```
-The KEA plugin can then be linked with the other GDAL plugins. To do so, put the follwing lines at the end of your ~/.bashrc file:
+
+For access from GDAL either recompile GDAL with the [appropriate flags](https://gdal.org/drivers/raster/kea.html) or build as a plugin (below)
+
+## Building the KEA GDAL plugin
+
+first of all, we need an installation of GDAL on the system. To install both the C++ library and the command line utilities along with the headers for building:
+```
+sudo apt-get install libgdal-dev gdal-bin libhdf5-dev
+sudo apt-get install git build-essential cmake
+```
+We can then get the source directly from the public code repository:
+```
+cd /tmp
+git clone https://github.com/ubarsc/kealib.git
+cd kealib
+mkdir build && cd build
+cmake -D LIBKEA_WITH_GDAL ..
+```
+Ensure all the required dependencies are found then run:
+```
+make
+sudo make install
+```
+The KEA plugin can then be linked with the other GDAL plugins. To do so, put the following lines at the end of your ~/.bashrc file:
 ```
 export GDAL_DRIVER_PATH=/usr/local/lib/gdalplugins
 ```
