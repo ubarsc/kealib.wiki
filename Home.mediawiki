@@ -7,7 +7,7 @@ If you are not a software developer, you can take advantage of the extensions fo
 This is the information available so far:
 
 * How to [[Building-KEA-on-Ubuntu| build kealib on Ubuntu]]
-* How to [[Building-KEA-on-Windows|build kealib on Windows]] [Draft]
+* How to [[Building-KEA-on-Windows-as-a-plugin|build kealib on Windows]] [Draft]
 * Hints on how to [[Developing-with-KEA-and-VC++|develop applications that use kealib with Visual C++]]
 
-* How to [[View%KEA%Files%in%ArcGIS| View KEA Files in ArcGIS]]
+* How to [[View-KEA-Files-in-ArcGIS| View KEA Files in ArcGIS]]
